@@ -1,0 +1,24 @@
+cat > .gitignore << 'EOF'
+
+*.class
+*.jar
+/bin/
+/out/
+/.classpath
+.project
+.settings/
+
+.vscode/
+
+.DS_Store
+Thumbs.db
+desktop.ini
+
+*.dropbox
+*.dropbox.attr
+.dropbox.cache/
+
+/output/*.svg
+
+docs/javadoc/
+EOF
