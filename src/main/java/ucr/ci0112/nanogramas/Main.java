@@ -17,6 +17,23 @@ public class Main {
 //Esto llama al método imprimirEcho de la instancia pa1 para imprimir la matriz en el formato solicitado.
       in.close();
 //Esto cierra el Scanner para liberar recursos.
+
+// === PRUEBAS TEMPORALES DE Nanograma.contarx ===
+char[] linea1 = new char[]{'x','x','.','x'};
+System.out.println("contarx(linea1) = " + Nanograma.contarx(linea1)); // [2, 1]
+
+char[] linea2 = new char[]{'.','.','.'};
+System.out.println("contarx(linea2) = " + Nanograma.contarx(linea2)); // [0]
+
+char[] linea3 = new char[]{'x','x','x'};
+System.out.println("contarx(linea3) = " + Nanograma.contarx(linea3)); // [3]
+
+char[][] g = pa1.getMatrix();
+System.out.println("pf=" + Nanograma.pistasFila(g));
+System.out.println("pc=" + Nanograma.pistasColumna(g));
+
     }
   
 }
+
+
