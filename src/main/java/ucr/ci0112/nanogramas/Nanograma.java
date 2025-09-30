@@ -45,23 +45,40 @@ public class Nanograma {
 //Finalmente, el método devuelve la lista de enteros que representan las longitudes de "x" que se encontraron en la lista.
   }
 static List<List<Integer>> pistasFila(char[][] matrix) {
+//Esto apertura un método que recibe una matriz de caracteres (arreglo 2D) y devuelve una lista de listas de enteros.
+//Cada lista interna contiene las lognitudes de las rachas de "x" en cada fila de la mariz.
   List<List<Integer>> pf = new ArrayList<>();
+//pf es la variable que contendrá la lista de listas de enteros que se generará (pistas fila)
   for (int i = 0; i < matrix.length; i++) {
+//Este ciclo recorre cada fila de la matriz. Si la matriz tiene m filas, el ciclo va de 0 a m-1.
     pf.add(contarx(matrix[i]));
+//Para cada fila (matrix[i]), se llama al método contarx para obtener la lista de longitudes de "x" en esa fila.
+//El resultado (una lista de enteros) se agrega a la lista pf.
   }
   return pf;
+//El método devuelve la lista de listas pf que contiene las pistas para cada fila de la matriz.
 }
 static List<List<Integer>> pistasColumna(char[][] matrix) {
+//Esto apertura un método que recibe una matriz de caracteres (arreglo 2D) y devuelve una lista de listas de enteros.
+//Cada lista interna contiene las lognitudes de las rachas de "x" en cada columna de la mariz.
   int m = matrix.length;
+//m es la cantidad de filas en la matriz
   int n = matrix[0].length;
+//n es la cantidad de columnas en la matriz
   List<List<Integer>> pc = new ArrayList<>();
-
+//pc es la variable que contendrá la lista de listas de enteros que se generará (pistas columna)
   for (int j = 0; j < n; j++) {
+//Este ciclo recorre cada columna de la matriz. Si la matriz tiene n columnas, el ciclo va de 0 a n-1.
     char[] col = new char[m];
+//col es el arreglo que contendrá los caracteres de la columna j actual.
     for (int i = 0; i < m; i++) {
+//Este ciclo recorre cada fila de la matriz para extraer el carácter en la columna j.
       col[i] = matrix[i][j];
+//Se asigna el carácter en la fila i y columna j de la matriz al arreglo col en la posición i.
     }
     pc.add(contarx(col));
+//Después de llenar el arreglo col con los caracteres de la columna j, se llama al método contarx para obtener la lista de longitudes de "x" en esa columna.
+//El resultado (una lista de enteros) se agrega a la lista pc.
   }
   return pc;
 }
