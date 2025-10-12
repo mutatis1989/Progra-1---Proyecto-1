@@ -86,20 +86,28 @@ String formato = "%" + ancho + "d";
 //s es la longitud de la lista de pistas para la fila i.
 
       for (int c = 0; c < maxFila; c++){
-        //eliminada para prueba   if (c < maxFila) System.out.print(" ");
+//Este for recorre cada posición c desde 0 hasta maxFila (el número máximo de pistas de fila).
         int idx = c - (maxFila - s);
+//Aquí idx se define como la diferencia entre c (la actual iteración del ciclo) y (maxFila - s).
         if (idx < 0){
+//Si idx es menor que 0, significa que no hay pista para esta posición (porque la lista de pistas es más corta que maxFila).
           System.out.print(blanco);
+//En este caso, se imprime la cadena de espacios en blanco (blanco) para mantener la alineación.
         } else {
+//Caso contrario, se imprime el valor de la pista en la posición idx de la lista filaP usando el formato definido anteriormente.
           System.out.printf(formato, filaP.get(idx));
         }
         if (c < maxFila - 1) System.out.print(" ");
+//Si no es la última iteración del ciclo (es decir, si c es menor que maxFila - 1), se imprime un espacio adicional para separar las pistas de fila.
       }
         System.out.print("  ");
-
+//Después de imprimir las pistas de fila, se imprime un espacio adicional para separar las pistas de la matriz.
         for (int j = 0; j < n; j++) {
+//Este for recorre cada columna j de la matriz (donde j es menor que n).
           System.out.print(matrix[i][j]);
+//Se imprime el carácter en la posición (i, j) de la matriz.
           if (j < n - 1) System.out.print(" ");
+//Si no es la última columna (es decir, si j es menor que n - 1), se imprime un espacio adicional para separar los caracteres en la fila.
         }
         System.out.println();
     }

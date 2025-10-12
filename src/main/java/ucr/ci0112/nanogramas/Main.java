@@ -15,10 +15,33 @@ public class Main {
 //Esto define una variable booleana llamada salidaASCII y la inicializa en true.
       boolean mostrarSolucion = true;
 //Esto define una variable booleana llamada mostrarSolucion y la inicializa en true.
-for (String a : args) {
+
+
+
+
+String svgPath = null;
+int tamCelda = 24;     // valor por defecto sensato
+
+
+
+
+
+for (int k = 0; k < args.length; k++) {
+  String a = args[k];
   if ("-h".equals(a)) mostrarSolucion = false;  // ocultar solución
   if ("-v".equals(a)) mostrarSolucion = true;   // forzar mostrar solución
   if ("-so".equals(a)) salidaASCII = true;      // salida ASCII
+  if ("-svg".equals(a)) {
+    // exige: -svg <archivo.svg> <tam_celda>
+    if (k + 2 >= args.length) {
+      System.err.println("Uso: -svg <archivo.svg> <tam_celda>");
+      return;
+    }
+    svgPath = args[++k];
+    tamCelda = Integer.parseInt(args[++k]);
+    salidaASCII = false; // si hay SVG, apagamos ASCII
+  
+}
 }
 //Esto quiere decir que por cada String a en el arreglo args, si a es igual a -h, entonces mostrarSolucion se pone en false.
 
@@ -59,6 +82,10 @@ for (String a : args) {
 //Esto llama al método imprimir de la clase SalidaASCII (en SalidaASCII.java) y le pasa la matriz vista, 
 //las pistas de fila pf y las pistas de columna pc como parámetros.
       } 
+      if (svgPath != null) {
+      SalidaSVG.imprimir(svgPath, tamCelda, vista, pf, pc);
+      }
+
       in.close();
 //Esto cierra el Scanner para liberar recursos.
 
