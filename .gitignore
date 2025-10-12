@@ -18,7 +18,8 @@ desktop.ini
 *.dropbox.attr
 .dropbox.cache/
 
-/output/*.svg
+output/*
+!output/.gitkeep
 
 docs/javadoc/
 EOF

@@ -82,6 +82,28 @@ java -jar Nanograma.jar -so -v < tests/input000.txt
 java -jar Nanograma.jar -svg output/resultado.svg 20 -v < tests/input000.txt
 ```
 
+## Casos de Prueba Incluidos
+
+La carpeta /tests contiene los siguientes archivos de entrada, diseñados para validar el programa bajo diversas condiciones:
+
+1. input_all_dots.txt
+
+2. input_all_x.txt
+
+3. input_checker.txt
+
+4. input_gra.txt
+
+5. input_med.txt
+
+6. input_peq.txt
+
+Para ejecutar el programa con cualquiera de estos casos, simplemente se debe cambiar el nombre del archivo en el comando. Por ejemplo:
+
+Bash
+
+# Probar el archivo input_check.txt
+java -jar Nanograma.jar -svg output/checker.svg 15 -v < tests/input_checker.txt
 ---
 
 ## Créditos
