@@ -45,16 +45,16 @@ public class PixelArt {
   }
   
   public void imprimirEcho() {
-//Este es el método que IMPRIME la matrix en el formato solicitado. Se usa "Echo" porque es el formato que solicita el proyecto.
-//Echo significa "repetir exactamente lo que se recibe".
+//Este es el método que IMPRIME la matrix en el formato solicitado. Echo quiere decir que repite la entrada.
     System.out.println(fila + " " + columna);
 //Esto imprime la primera línea con la cantidad de filas y columnas.
     System.out.println();
 //Esto imprime una línea en blanco.
     for (int i = 0; i < fila; i++) {
-//Este ciclo indica que la matrix inicia en fila 0 y se repite hasta que i sea menor que fila (donde fila es la cantidad de filas que se definió en la línea 6).
+//Este ciclo indica que la matriz inicia en fila 0 y se repite hasta que i sea menor que fila (donde fila es la cantidad de filas que se definió en la línea 6).
       StringBuilder sb = new StringBuilder();
 //Esto crea un StringBuilder (sb) que permite construir una cadena de texto. Se usa para construir la línea que va a imprimir.
+//StringBuilder es un constructor de cadenas de texto que hace lo mismo que la concatenación.
       for (int j = 0; j < columna; j++) {
 //Este ciclo indica que la matrix inicia en columna 0 y se repite hasta que j sea menor que columna (donde columna es la cantidad de columnas que se definió en la línea 7).
         sb.append(matrix[i][j]);

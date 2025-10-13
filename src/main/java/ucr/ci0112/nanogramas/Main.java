@@ -18,25 +18,26 @@ public class Main {
 
 
 
-
+//Este String lo que hace es definir la ruta del archivo SVG que se va a generar. Si no se proporciona una ruta, el valor será null.
+//Además, el int tamCelda define el tamaño de cada celda en el archivo SVG, con un valor por defecto de 24.
 String svgPath = null;
-int tamCelda = 24;     // valor por defecto sensato
+int tamCelda = 24;
 
 
-
-
-
+//Este for recorre cada argumento en el arreglo args con la intención de configurar las opciones del programa según los argumentos proporcionados.
+//Este arreglo args contiene los argumentos que se pasan al programa desde la línea de comandos.
 for (int k = 0; k < args.length; k++) {
   String a = args[k];
   if ("-h".equals(a)) mostrarSolucion = false;  // ocultar solución
   if ("-v".equals(a)) mostrarSolucion = true;   // forzar mostrar solución
   if ("-so".equals(a)) salidaASCII = true;      // salida ASCII
   if ("-svg".equals(a)) {
-    // exige: -svg <archivo.svg> <tam_celda>
+ //Dependiendo del valor, imprime un mensaje de error y termina el programa si los argumentos son insuficientes.
     if (k + 2 >= args.length) {
       System.err.println("Uso: -svg <archivo.svg> <tam_celda>");
       return;
     }
+//Aquí se asignan los valores a svgPath y tamCelda basándose en los siguientes argumentos en el arreglo args.
     svgPath = args[++k];
     tamCelda = Integer.parseInt(args[++k]);
     salidaASCII = false; // si hay SVG, apagamos ASCII
@@ -50,7 +51,6 @@ for (int k = 0; k < args.length; k++) {
       PixelArt pa1 = PixelArt.leer(in);
 //Esto llama al método estático leer de la clase PixelArt (en PixelArt.java) y le pasa el Scanner "in" como parámetro.
 //El resultado (una instancia de PixelArt) se asigna a la variable pa1.
-      // pa1.imprimirEcho(); - se elimina para evitar doble impresión
 
       char[][] g = pa1.getMatrix();
 //Esto llamada a GetMatrix de la instancia pa1 para obtener la matriz de caracteres que representa el nanograma.

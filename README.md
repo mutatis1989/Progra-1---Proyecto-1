@@ -47,7 +47,7 @@ Siga estos pasos desde una terminal para poner en marcha el programa.
 
 ### Paso 1: Abrir una Terminal y Clonar el Proyecto
 
-Primero, abra una terminal (Git Bash en Windows, o Terminal en Linux/macOS) y clone el repositorio. **Recuerde reemplazar la URL por la de este repositorio.**
+Primero, abra una terminal (Git Bash en Windows, o Terminal en Linux/macOS) y clone el repositorio.
 
 ```bash
 # Clonar el repositorio

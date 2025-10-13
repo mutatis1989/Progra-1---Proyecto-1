@@ -5,76 +5,62 @@ import java.io.FileWriter;
 import java.io.BufferedWriter;
 import java.io.IOException;
 
-/*
- * public class SalidaSVG{
- * 
- * try{
- *  FileWriter fw = new FileWriter("output/image.svg");
- *  BufferedWriter writer = new BufferedWriter(fw);
- * 
- * int width = 400;
- * int height = 400; 
- * 
- * writer.write("<svg width=\"" + width + "\" height=\"" + height + "\""
- * + " xmlns=\"http://www.w3.org/2000/svg\"" + " xmlns:link=\"http://www.w3.org/1999/xlink\">");
- * 
- * writer.newLine();
- * 
- * writer.write("</svg>");
- * 
- *  fw.close(); * 
- * } catch (IOException error) {
- * 
- * System.err.println("Error al escribir el archivo SVG: " + error.getMessage());
- * 
- * }
- * 
- * 
- */
+//Se importan todas las librerías .io conforme a lo descrito en el video del profesor para crear archivos .svg
+//FileWriter, BufferedWriter y IOException lo que hacen es crear el archivo, escribir en el archivo y manejar errores de entrada y salida respectivamente
+//Util list se importa para manejar las listas de pistas
 
 
 public class SalidaSVG {
 
+// Método estático para imprimir el archivo SVG. Es público para que pueda ser llamado desde otras clases.
+
     public static void imprimir(
-        String path,
+//Los parámetros que recibe el método son los que se indican a continuación:
+        String path,                   // ruta del archivo de salida    
         int tam,                      // tamaño de cada celda (px)
-        char[][] matrix,              // ¡OJO! aquí llega "vista" (respeta -h/-v)
+        char[][] matrix,              // este viene de "vista" (respeta -h/-v)
         List<List<Integer>> pf,       // pistas Fila
         List<List<Integer>> pc        // pistas Columna
     ) {
-        int m = matrix.length;
-        int n = matrix[0].length;
+        int m = matrix.length; //número de filas en la matriz
+        int n = matrix[0].length; //número de columnas en la matriz
 
-        // 1) Profundidades (máximo largo de pistas)
+        //En este bloque se definen las dimensiones del SVG, los márgenes y las tipografías.
         int maxFila = 0;
         for (var filaP : pf) maxFila = Math.max(maxFila, filaP.size());
         int maxCol = 0;
         for (var colP : pc) maxCol = Math.max(maxCol, colP.size());
+//Arriba se calcula el número máximo de pistas en filas y columnas para definir los márgenes necesarios.
+    
+        int gap = Math.max(6, tam / 2);       
+//El gap es un espacio adicional para mejorar la estética, se asemeja al tamaño de la celda dividido entre 2, pero nunca menos de 6 píxeles.
+        int leftMargin = maxFila * tam + gap; 
+//Establece el margen izquierdo basado en el número máximo de pistas de fila.
+        int topMargin  = maxCol  * tam + gap;
+//Establece el margen superior basado en el número máximo de pistas de columna.
 
-        // 2) Márgenes (espacio para las pistas alrededor de la grilla)
-        int gap = Math.max(6, tam / 2);       // respiración visual
-        int leftMargin = maxFila * tam + gap; // ancho del bloque de pistas de fila
-        int topMargin  = maxCol  * tam + gap; // alto del bloque de pistas de columna
-
-        // 3) Dimensiones del lienzo
+//A continuación se definen las dimensiones del SVG archivo.
         int width  = leftMargin + n * tam + gap;
         int height = topMargin  + m * tam + gap;
 
-        // 4) Tipografías (legibles)
-        int fontMatrix = Math.max(10, (int)Math.round(tam * 0.6)); // si alguna vez ponés letras en celdas
-        int fontClue = Math.max(10, (int)Math.round(tam * 0.6)); // números de pistas
+//fontClue definen los tamaños de las fuentes para la matriz y las pistas, respectivamente.
+        int fontClue = Math.max(10, (int)Math.round(tam * 0.6));
 
+//El uso del try catch lo que quiere decir es que intente ejecutar el bloque de código dentro del try y si ocurre una excepción, 
+//se captura y maneja en el bloque catch.
+//BufferedWriter se utiliza para escribir texto en un flujo de salida de manera eficiente.
+//FileWriter se utiliza para escribir caracteres en un archivo.
         try (BufferedWriter w = new BufferedWriter(new FileWriter(path))) {
-            // Cabecera SVG
+//W.write escribe el contenido en el archivo SVG.
             w.write("<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n");
             w.write("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"" + width +
                     "\" height=\"" + height + "\" viewBox=\"0 0 " + width + " " + height + "\">\n");
 
-            // Fondo
+       
             w.write("<rect x=\"0\" y=\"0\" width=\"" + width + "\" height=\"" + height +
                     "\" fill=\"white\" />\n");
 
-            // Estilos básicos
+// Lo siguiente es donde uno define los estilos CSS para las celdas, las pistas y otros elementos gráficos.
             w.write(String.format("""
                     <style>
                         .cell { stroke:#B0B0B0; stroke-width:1; }
@@ -83,37 +69,38 @@ public class SalidaSVG {
                     </style>
                     """, fontClue));
 
-            // 5) Pistas de columnas (encabezado, arriba)
-            // r recorre las "filas" del encabezado (0..maxCol-1)
+//Este for que viene acá abajo es el que escribe las pistas de las columnas en el margen superior del SVG.
+//Primero recorre cada fila de pistas de columna, luego cada columna y finalmente escribe el valor de la pista en la posición correcta.
             for (int r = 0; r < maxCol; r++) {
                 for (int j = 0; j < n; j++) {
                     List<Integer> colP = pc.get(j);
                     int s = colP.size();
-                    int idx = r - (maxCol - s);          // MISMA fórmula que en ASCII
-                    if (idx < 0) continue;               // no hay número en esta fila
+                    int idx = r - (maxCol - s);          
+                    if (idx < 0) continue;               
                     int val = colP.get(idx);
-
-                    // coordenadas del centro del texto
+//La condición del If asegura que solo se escriban las pistas que existen, evitando índices negativos. 
+//Es decir, si una columna tiene menos pistas que el máximo, las posiciones superiores quedan vacías.
+            
                     int cx = leftMargin + j * tam + tam / 2;
-                    int cy =            (r * tam) + tam / 2;  // r ya está “arriba” alineado
-
+                    int cy =            (r * tam) + tam / 2; 
+//Esto cx y cy calcula las coordenadas x e y para centrar el texto de la pista dentro de su celda correspondiente.
                     w.write("<rect class=\"cell\" x=\"" + (leftMargin + j * tam) + "\" y=\"" + (r * tam) + "\" width=\"" + tam +
                     "\" height=\"" + tam + "\" fill=\"none\" />\n");
-
+//Este write dibuja un rectángulo vacío para cada celda de pista, proporcionando una guía visual.
                     w.write("<text class=\"clue\" x=\"" + cx + "\" y=\"" + cy + "\">" + val + "</text>\n");
                 }
             }
-
-            // 6) Pistas de filas (margen izquierdo, a la izquierda)
+//Aquí cierra el for que escribe las pistas de las columnas e inicia un for para escribir las pistas de las filas.
+//El proceso es similar, pero se ajusta para alinear las pistas a la derecha.
             for (int i = 0; i < m; i++) {
                 List<Integer> filaP = pf.get(i);
                 int s = filaP.size();
                 for (int c = 0; c < maxFila; c++) {
-                    int idx = c - (maxFila - s);         // MISMA fórmula que ASCII (alinear a derecha)
+                    int idx = c - (maxFila - s);         
                     if (idx < 0) continue;
                     int val = filaP.get(idx);
 
-                    int cx = (c * tam) + tam / 2;        // c corre dentro del margen izquierdo
+                    int cx = (c * tam) + tam / 2;        
                     int cy = topMargin + i * tam + tam / 2;
 
                     w.write("<rect class=\"cell\" x=\"" + (c * tam) + "\" y=\"" + (topMargin + i * tam) + "\" width=\"" + tam +
@@ -123,22 +110,24 @@ public class SalidaSVG {
                 }
             }
 
-            // 7) Celdas de la grilla (. / x) — usamos "vista" (respeta -h/-v)
+//Aquí cierra el for que escribe las pistas de las filas e inicia un for para escribir la matriz principal.
+//Cada celda se dibuja como un rectángulo, y su color depende de si está llena ('x') o vacía ('.').
+//El color gris oscuro (#404040) representa una celda llena, mientras que el blanco representa una celda vacía.
+//White se define con el nro. hexadecimal #FFFFFF, pero no se especifica en el código porque es el color por defecto.
+
             for (int i = 0; i < m; i++) {
                 for (int j = 0; j < n; j++) {
                     int x = leftMargin + j * tam;
                     int y = topMargin  + i * tam;
                     boolean filled = (matrix[i][j] == 'x');
 
-                    String fill = filled ? "#404040" : "white"; // Gris oscuro, no negro
+                    String fill = filled ? "#404040" : "white";
                     w.write("<rect class=\"grid-cell\" x=\"" + x + "\" y=\"" + y + "\" width=\"" + tam +
                             "\" height=\"" + tam + "\" fill=\"" + fill + "\" />\n");
                 }
             }
 
-            // 8) (Opcional) líneas gruesas cada 5 para guiar la vista
-            // for (int j = 0; j <= n; j += 5) { … } // verticales
-            // for (int i = 0; i <= m; i += 5) { … } // horizontales
+//Finalmente, se cierra la etiqueta SVG para completar el archivo.
 
             w.write("</svg>\n");
         } catch (Exception error) {
@@ -146,3 +135,5 @@ public class SalidaSVG {
         }
     }
 }
+
+//Aquí se cierra el bloque try-catch y el método imprimir, así como la clase SalidaSVG en su totalidad.

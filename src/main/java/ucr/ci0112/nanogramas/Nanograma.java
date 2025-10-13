@@ -13,7 +13,7 @@ public class Nanograma {
 
     List<Integer> listado = new ArrayList<>();
     int contador = 0;
-//res es una variable que contendrá un la lista (el arreglo) de enteros que resulte de la ejecución del método.
+//Listado es la variable que contendrá la lista de enteros que se generará.
 //newArrayList<>() crea una nueva lista vacía que incluirá las longitudes de las rachas de "x" que se encuentren en la línea.
 //Contador es una variable que se usa para contar la cantidad de "x" consecutivas mientras se recorre la línea
 
@@ -81,6 +81,7 @@ static List<List<Integer>> pistasColumna(char[][] matrix) {
 //El resultado (una lista de enteros) se agrega a la lista pc.
   }
   return pc;
+//El método devuelve la lista de listas pc que contiene las pistas para cada columna de la matriz.
 }
 }
 
